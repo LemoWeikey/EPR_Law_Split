@@ -12,11 +12,10 @@ from llama_index.core.prompts import PromptTemplate
 logger = logging.getLogger(__name__)
 
 class QueryHandler:
-    def __init__(self, faq_system, pdf_catalog_system, app_info_system, retriever, query_engine,
+    def __init__(self, faq_system, pdf_catalog_system, retriever, query_engine,
                  scope_checker=None, conversation_tracker=None, openai_client=None):
         self.faq_system = faq_system
         self.pdf_catalog_system = pdf_catalog_system
-        self.app_info_system = app_info_system
         self.retriever = retriever
         self.query_engine = query_engine
         self.scope_checker = scope_checker
@@ -28,8 +27,7 @@ class QueryHandler:
         Process a legal query through the priority chain:
         1. FAQ
         2. PDF Catalog
-        3. App Info
-        4. Legal Document Search (with scope checking and conversation tracking)
+        3. Legal Document Search (with scope checking and conversation tracking)
         """
         logger.info(f"Processing query: {query_text}")
 
@@ -45,13 +43,7 @@ class QueryHandler:
             logger.info("Handled as PDF catalog query")
             return pdf_catalog_response
 
-        # 3. Check app information (always allowed)
-        app_info_response = self.app_info_system.handle_app_info_query(query_text)
-        if app_info_response:
-            logger.info("Handled as app info query")
-            return app_info_response
-
-        # 4. Check if question is about EPR law (scope checking)
+        # 3. Check if question is about EPR law (scope checking)
         is_on_topic = True
         scope_info = None
 
@@ -70,7 +62,7 @@ class QueryHandler:
                 scope_info = self.scope_checker.is_question_on_topic(query_text)
                 is_on_topic = scope_info.get('is_on_topic', True)
 
-        # 5. Track conversation and check if we should restrict
+        # 4. Track conversation and check if we should restrict
         should_restrict = False
         tracking_info = None
 
@@ -82,7 +74,7 @@ class QueryHandler:
                        f"Count={tracking_info['off_topic_count']}, "
                        f"Should restrict={should_restrict}")
 
-        # 6. If should restrict (exceeded limit), return restriction message
+        # 5. If should restrict (exceeded limit), return restriction message
         if should_restrict:
             return {
                 'answer': 'Xin lỗi, tôi chỉ có thể trả lời các câu hỏi liên quan đến Luật EPR, mong bạn thông cảm!',
@@ -94,7 +86,7 @@ class QueryHandler:
                 'scope_info': scope_info
             }
 
-        # 7. If off-topic (but within limit), generate brief GPT response
+        # 6. If off-topic (but within limit), generate brief GPT response
         if not is_on_topic:
             brief_answer = self._generate_brief_off_topic_response(query_text)
             return {
@@ -108,7 +100,7 @@ class QueryHandler:
                 'scope_info': scope_info
             }
 
-        # 8. Process on-topic query
+        # 7. Process on-topic query
         logger.info("Processing as legal document query")
         result = self._process_legal_query(query_text)
 

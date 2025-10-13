@@ -582,6 +582,41 @@
             font-style: italic;
         }
 
+        .app-info-section {
+            background: #f8f9fa;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .app-info-section h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .app-info-section p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .app-info-section ul,
+        .app-info-section ol {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .app-info-section li {
+            margin-bottom: 8px;
+        }
+
+        .app-info-section strong {
+            color: #1b5e20;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 10px;
@@ -633,6 +668,9 @@
                 <button class="header-btn primary" onclick="openPdfBrowser()">
                     📄 Tra cứu phụ lục
                 </button>
+                <button class="header-btn" onclick="openAppInfo()">
+                    ℹ️ Thông tin ứng dụng
+                </button>
                 <button class="header-btn" onclick="clearChat()">
                     🗑️ Xóa lịch sử
                 </button>
@@ -672,16 +710,78 @@
             </div>
             <div class="modal-body">
                 <div class="search-box">
-                    <input 
-                        type="text" 
-                        id="pdfSearchInput" 
-                        class="search-input" 
+                    <input
+                        type="text"
+                        id="pdfSearchInput"
+                        class="search-input"
                         placeholder="🔍 Tìm kiếm phụ lục, biểu mẫu..."
                         oninput="filterPdfList()"
                     >
                 </div>
                 <div id="pdfList" class="pdf-list">
                     <div class="no-results">Đang tải danh sách...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Information Modal -->
+    <div id="appInfoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>ℹ️ Thông tin Ứng dụng</h2>
+                <button class="modal-close" onclick="closeAppInfo()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="app-info-section">
+                    <h3>🔍 Hướng dẫn sử dụng ứng dụng</h3>
+                    <p>Ứng dụng Trợ lý Pháp lý AI giúp bạn tra cứu thông tin pháp luật về bảo vệ môi trường Việt Nam:</p>
+                    <p><strong>🔍 Cách sử dụng:</strong></p>
+                    <ul>
+                        <li>Đặt câu hỏi bằng tiếng Việt về các vấn đề pháp lý môi trường</li>
+                        <li>Tìm kiếm điều luật, quy định cụ thể</li>
+                        <li>Hệ thống sẽ tìm kiếm trong cơ sở dữ liệu pháp luật và đưa ra câu trả lời chính xác</li>
+                    </ul>
+                </div>
+
+                <div class="app-info-section">
+                    <h3>🔧 Các tính năng của ứng dụng</h3>
+                    <p><strong>Tính năng chính:</strong></p>
+                    <ol>
+                        <li><strong>Tra cứu pháp luật thông minh:</strong> Sử dụng AI để hiểu câu hỏi và tìm thông tin chính xác</li>
+                        <li><strong>Tìm kiếm điều luật nhanh:</strong> Tra cứu nhanh các điều, chương, mục trong luật</li>
+                        <li><strong>Nguồn tham khảo:</strong> Luôn cung cấp nguồn gốc thông tin và chi tiết điều luật</li>
+                        <li><strong>Trả lời bằng tiếng Việt:</strong> Giao diện và câu trả lời hoàn toàn bằng tiếng Việt</li>
+                    </ol>
+                </div>
+
+                <div class="app-info-section">
+                    <h3>📞 Thông tin liên hệ và hỗ trợ</h3>
+                    <p><strong>Hỗ trợ kỹ thuật:</strong></p>
+                    <ul>
+                        <li>Email: support@legalai.vn</li>
+                        <li>Website: www.legalai.vn</li>
+                    </ul>
+                    <p><strong>Góp ý cải thiện:</strong></p>
+                    <ul>
+                        <li>Báo lỗi thông tin không chính xác</li>
+                        <li>Đề xuất thêm tính năng mới</li>
+                        <li>Phản hồi về trải nghiệm sử dụng</li>
+                        <li>Yêu cầu thêm văn bản pháp luật mới</li>
+                    </ul>
+                </div>
+
+                <div class="app-info-section">
+                    <h3>📱 Về ứng dụng</h3>
+                    <p><strong>Tôi là App tra cứu văn bản pháp lý về Bảo vệ Môi trường</strong></p>
+                    <p>Tôi là trợ lý AI chuyên hỗ trợ tra cứu các văn bản pháp luật liên quan đến bảo vệ môi trường tại Việt Nam.</p>
+                    <p><strong>🔍 Tôi có thể giúp bạn:</strong></p>
+                    <ul>
+                        <li>Tra cứu các điều luật về bảo vệ môi trường</li>
+                        <li>Hỗ trợ thông tin về quy định, thủ tục pháp lý</li>
+                        <li>Giải thích các quy định phức tạp một cách dễ hiểu</li>
+                        <li>Cung cấp nguồn tài liệu tham khảo chính xác</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -718,6 +818,7 @@
         }
 
         let isSubmitting = false;
+        let messageCounter = 0; // Global counter for unique message IDs
 
         async function submitQuery() {
             const queryInput = document.getElementById('queryInput');
@@ -808,10 +909,13 @@
             const chatMessages = document.getElementById('chatMessages');
             const messageDiv = document.createElement('div');
             messageDiv.className = 'message assistant';
-            
+
+            // Generate unique ID for this message
+            const messageId = messageCounter++;
+
             let messageType = '📋';
             let messageTitle = 'Câu trả lời';
-            
+
             if (data.is_app_info) {
                 messageType = '📱';
                 messageTitle = 'Thông tin ứng dụng';
@@ -824,7 +928,7 @@
             }
 
             let sourcesHtml = '';
-            
+
             if (data.sources && data.sources.length > 0) {
                 if (data.is_faq) {
                     sourcesHtml = `
@@ -853,7 +957,9 @@
                     sourcesHtml = `
                         <div class="sources-section">
                             <div class="sources-title">📚 Nguồn tài liệu tham khảo</div>
-                            ${data.sources.map((source, index) => `
+                            ${data.sources.map((source, index) => {
+                                const uniqueId = `msg-${messageId}-source-${index}`;
+                                return `
                                 <div class="source-item">
                                     <div class="source-metadata">
                                         <div class="metadata-tag">Điều: ${source.metadata?.dieu || 'N/A'}</div>
@@ -863,18 +969,18 @@
                                     </div>
                                     <div><strong>Tiêu đề:</strong> ${source.metadata?.dieu_title || 'N/A'}</div>
                                     ${source.text ? `
-                                        <button class="expand-toggle" onclick="toggleSourceText(${index})">
+                                        <button class="expand-toggle" onclick="toggleSourceText('${uniqueId}', event)">
                                             <span class="arrow">▼</span>
                                             <span>Xem nội dung chi tiết</span>
                                         </button>
-                                        <div class="source-text collapsed" id="source-text-${index}">
+                                        <div class="source-text collapsed" id="${uniqueId}">
                                             <div class="source-text-content">
                                                 ${formatSourceText(source.text)}
                                             </div>
                                         </div>
                                     ` : ''}
                                 </div>
-                            `).join('')}
+                            `}).join('')}
                         </div>
                     `;
                 }
@@ -947,9 +1053,9 @@
             return paragraphs.map(p => `<p>${p}</p>`).join('');
         }
 
-        function toggleSourceText(index) {
-            const sourceTextDiv = document.getElementById(`source-text-${index}`);
-            const button = event.target.closest('.expand-toggle');
+        function toggleSourceText(uniqueId, event) {
+            const sourceTextDiv = document.getElementById(uniqueId);
+            const button = event.currentTarget;
 
             if (sourceTextDiv && button) {
                 sourceTextDiv.classList.toggle('collapsed');
@@ -973,6 +1079,8 @@
                     <p>Hãy đặt câu hỏi để tôi có thể hỗ trợ bạn tìm hiểu các quy định pháp luật.</p>
                 </div>
             `;
+            // Reset message counter when clearing chat
+            messageCounter = 0;
         }
 
         // PDF Browser Functions
@@ -1052,10 +1160,27 @@
             document.body.removeChild(link);
         }
 
+        // App Info Functions
+        function openAppInfo() {
+            const modal = document.getElementById('appInfoModal');
+            modal.classList.add('active');
+        }
+
+        function closeAppInfo() {
+            const modal = document.getElementById('appInfoModal');
+            modal.classList.remove('active');
+        }
+
         // Close modal when clicking outside
         document.getElementById('pdfModal').addEventListener('click', function(e) {
             if (e.target === this) {
                 closePdfBrowser();
+            }
+        });
+
+        document.getElementById('appInfoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAppInfo();
             }
         });
 

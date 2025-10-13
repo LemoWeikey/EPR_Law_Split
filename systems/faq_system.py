@@ -58,26 +58,34 @@ class FAQSystem:
                 return None
             
             # Create the matching prompt with very strict instructions
-            matching_prompt = f"""Bạn là chuyên gia pháp lý môi trường. Tìm câu hỏi FAQ khớp nhất với câu hỏi người dùng.
+            matching_prompt = f"""Bạn là chuyên gia pháp lý môi trường. Nhiệm vụ: Tìm câu hỏi FAQ có CÙNG Ý NGHĨA với câu hỏi người dùng.
 
-Câu hỏi: "{user_query}"
+Câu hỏi người dùng: "{user_query}"
 
-FAQ:
+Danh sách FAQ:
 {chr(10).join(faq_questions_list)}
 
-So sánh chủ đề, ý nghĩa, ngữ cảnh pháp lý.
+QUY TẮC KHỚP CHÍNH XÁC (≥90% tương đồng):
+✓ Câu hỏi phải có CÙNG CHỦ ĐỀ CỤ THỂ và CÙNG ĐIỂM TRỌNG TÂM
+✓ Chỉ khác cách diễn đạt, không khác ý nghĩa
 
-Ví dụ phân tích:
-- "ai có trách nhiệm tái chế" → khớp với "Các đối tượng nào phải thực hiện trách nhiệm tái chế"
-- "doanh nghiệp cung cấp nguyên liệu có trách nhiệm tái chế không" → khớp với "Các đối tượng nào phải thực hiện trách nhiệm tái chế"
-- "khi nào thực hiện" → khớp với "Khi nào nhà sản xuất... phải thực hiện"
+VÍ DỤ KHỚP ĐÚNG:
+- "ai phải thực hiện tái chế" ↔ "Các đối tượng nào phải thực hiện trách nhiệm tái chế" ✓ (cùng hỏi về ĐỐI TƯỢNG)
+- "khi nào phải tái chế" ↔ "Khi nào nhà sản xuất phải thực hiện trách nhiệm tái chế" ✓ (cùng hỏi về THỜI ĐIỂM)
+- "doanh nghiệp có phải tái chế không" ↔ "Các đối tượng nào phải thực hiện trách nhiệm tái chế" ✓ (cùng hỏi về ĐỐI TƯỢNG)
 
-QUAN TRỌNG:
-- Câu chào hỏi (xin chào, hi, hello, chào bạn): trả lời "0"
-- Nếu tìm thấy câu hỏi liên quan ≥70%: trả lời SỐ (1,2,3...)
-- Nếu không tìm thấy: trả lời "0"
+VÍ DỤ KHÔNG KHỚP (chủ đề liên quan nhưng KHÁC TRỌNG TÂM):
+- "xử lý chất thải rắn" ↔ "Khi nào phải thực hiện tái chế" ✗ (Xử lý chất thải ≠ Thời điểm tái chế)
+- "quy trình tái chế" ↔ "Các đối tượng phải tái chế" ✗ (Quy trình ≠ Đối tượng)
+- "chi phí tái chế" ↔ "Trách nhiệm tái chế" ✗ (Chi phí ≠ Trách nhiệm)
 
-CHỈ TRẢ LỜI MỘT SỐ:"""
+ĐẶC BIỆT LƯU Ý:
+- Câu chào hỏi thông thường (xin chào, hi, hello): trả lời "0"
+- Chỉ khớp khi câu hỏi CÓ CÙNG TRỌNG TÂM CHÍNH XÁC (≥90%)
+- Nếu không có câu hỏi phù hợp: trả lời "0"
+- Nếu chỉ liên quan chứ không cùng ý: trả lời "0"
+
+CHỈ TRẢ LỜI MỘT SỐ DUY NHẤT:"""
 
             response = self.openai_client.chat.completions.create(
                 model="gpt-4o-mini",
