@@ -31,7 +31,7 @@ class Config:
     MAX_SOURCES_FALLBACK = 5
     
     # LLM settings
-    LLM_MODEL = "gpt-3.5-turbo"
+    LLM_MODEL = "gpt-4o-mini"
     LLM_TEMPERATURE = 0.1
     FAQ_MATCHING_MODEL = "gpt-4o-mini"
     
